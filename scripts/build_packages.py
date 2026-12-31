@@ -135,7 +135,7 @@ def build_archives() -> list[str]:
     # Full .plugin archive
     plugin_zip = DIST_DIR / "brand-os-skills.plugin"
     with zipfile.ZipFile(plugin_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for rel in ("README.md", "LICENSE", "STANDARD.md", "OWNERS.csv", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json", "registry.json", "mcp.json"):
+        for rel in ("README.md", "LICENSE", "docs/STANDARD.md", "docs/OWNERS.csv", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json"):
             p = ROOT / rel
             if p.exists():
                 zf.write(p, arcname=rel)
