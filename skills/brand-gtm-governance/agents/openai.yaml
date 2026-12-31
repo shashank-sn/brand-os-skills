@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand GTM & Governance"
+  short_description: "Builds 90-day rollouts, launch plans, Check/Aim Brand ROI dashboards, quarterly checks, and taste logs."
+  default_prompt: "Use /brand-gtm-governance to create our 90-day rollout and quarterly brand health dashboard."
+policy:
+  allow_implicit_invocation: false

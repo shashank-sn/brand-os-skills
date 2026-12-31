@@ -1,0 +1,14 @@
+{
+  "name": "brand-os-skills",
+  "owner": {
+    "name": "Shashank SN",
+    "url": "https://github.com/shashank-sn"
+  },
+  "plugins": [
+    {
+      "name": "brand-os-skills",
+      "source": "./",
+      "description": "Complete open-source Brand OS suite (4 Tier A primitives + 10 Tier B workflows) with zero-dependency Python checks."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Positioning"
+  short_description: "Builds sequential positioning, anti-positioning, battlecards, and a validated brand/positioning.yaml pack."
+  default_prompt: "Use /brand-positioning to build our sequential positioning and compile brand/positioning.yaml."
+policy:
+  allow_implicit_invocation: false

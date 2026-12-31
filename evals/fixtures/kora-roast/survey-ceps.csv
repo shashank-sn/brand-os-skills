@@ -1,0 +1,16 @@
+respondent_id,brand,morning_rush,afternoon_slump,hosting_guests,pre_workout
+r1,Kora Roast,1,1,0,0
+r1,Iced Cafe,1,0,1,0
+r1,Instant Coffee,1,1,0,0
+r2,Kora Roast,0,1,0,0
+r2,Iced Cafe,1,1,1,0
+r2,Instant Coffee,1,1,0,0
+r3,Kora Roast,1,0,0,0
+r3,Iced Cafe,0,1,1,0
+r3,Instant Coffee,1,0,0,1
+r4,Kora Roast,1,1,0,0
+r4,Iced Cafe,1,0,1,0
+r4,Instant Coffee,1,1,0,0
+r5,Kora Roast,0,1,1,0
+r5,Iced Cafe,1,1,1,0
+r5,Instant Coffee,0,1,0,0

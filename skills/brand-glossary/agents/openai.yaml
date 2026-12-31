@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Glossary"
+  short_description: "Locks canonical terminology and banned synonyms in brand/lexicon.yaml and BRAND-GLOSSARY.md."
+  default_prompt: "Use $brand-glossary to unify our brand terminology and ban confusing synonyms."
+policy:
+  allow_implicit_invocation: true

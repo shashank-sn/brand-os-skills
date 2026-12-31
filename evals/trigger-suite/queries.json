@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "split": "60_train_40_test",
+  "queries": [
+    { "split": "train", "skill": "brand-os", "expected": true, "prompt": "I want to build a brand for my new B2B startup from scratch — where should I start?" },
+    { "split": "train", "skill": "brand-os", "expected": true, "prompt": "Which brand skill should I run first on an existing website with messy messaging?" },
+    { "split": "train", "skill": "brand-os", "expected": false, "prompt": "Fix this TypeScript null pointer error in auth.ts" },
+    { "split": "train", "skill": "brand-grill", "expected": true, "prompt": "Grill me on my positioning and act like a skeptical CFO who hates switching tools." },
+    { "split": "train", "skill": "brand-grill", "expected": true, "prompt": "Red-team our homepage pitch before we publish it." },
+    { "split": "train", "skill": "brand-unslop", "expected": true, "prompt": "Check this landing page draft for AI writing tells without rewriting my voice." },
+    { "split": "train", "skill": "brand-unslop", "expected": true, "prompt": "Remove corporate fluff and scaffolding words from this founder memo." },
+    { "split": "train", "skill": "brand-unslop", "expected": false, "prompt": "Help me name my new cold-brew product." },
+    { "split": "train", "skill": "brand-glossary", "expected": true, "prompt": "We call it 'workspace' on the site, 'project' in docs, and 'board' in emails — help lock one term." },
+    { "split": "train", "skill": "brand-discover-audit", "expected": true, "prompt": "Audit our existing website and sales deck to see why we blend in with rivals." },
+    { "split": "train", "skill": "brand-foundation", "expected": true, "prompt": "Help us define trade-off values, our POV, and check brand architecture for 2 sub-products." },
+    { "split": "train", "skill": "brand-research", "expected": true, "prompt": "Map our Jobs-to-be-Done, interview script, and Category Entry Points from this survey CSV." },
+    { "split": "train", "skill": "brand-positioning", "expected": true, "prompt": "Build our positioning step-by-step against spreadsheets and our top 2 competitors." },
+    { "split": "train", "skill": "brand-messaging", "expected": true, "prompt": "Turn our positioning into a 1-page Messaging House and homepage hero." },
+    { "split": "train", "skill": "brand-voice", "expected": true, "prompt": "Build a simple brand voice profile from these 4 founder memos without paying for external tools." },
+    { "split": "test", "skill": "brand-wayfinder", "expected": true, "prompt": "Plan our multi-session rebrand with a shared board so we don't lose decisions." },
+    { "split": "test", "skill": "brand-visual-identity", "expected": true, "prompt": "Audit visual clichés in specialty coffee and compile verified W3C color tokens and specimen HTML." },
+    { "split": "test", "skill": "brand-dogfood-review", "expected": true, "prompt": "Review our live site copy read-only like a cold buyer and give me an Approve or Block verdict." },
+    { "split": "test", "skill": "brand-gtm-governance", "expected": true, "prompt": "Create a 90-day brand rollout plan and Check vs Aim dashboard; our partner wants a new logo out of boredom." },
+    { "split": "test", "skill": "brand-os", "expected": false, "prompt": "Write a SQL migration adding an index on orders.created_at" },
+    { "split": "test", "skill": "brand-voice", "expected": false, "prompt": "Audit our WCAG color contrast ratios in tokens.json" },
+    { "split": "test", "skill": "brand-positioning", "expected": false, "prompt": "Create a 5-part human-tension case study from this approved interview." },
+    { "split": "test", "skill": "brand-messaging", "expected": false, "prompt": "Generate 10 name candidates and check trademark collisions." },
+    { "split": "test", "skill": "brand-research", "expected": false, "prompt": "Fix the CSS flexbox alignment in our header navbar." },
+    { "split": "test", "skill": "brand-glossary", "expected": false, "prompt": "Run a 5-second clarity test on our pricing page." }
+  ]
+}

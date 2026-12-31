@@ -1,0 +1,23 @@
+{
+  "name": "brand-os-skills",
+  "version": "1.0.0",
+  "description": "Open-source 14-skill suite for building and governing a company brand: audit, foundation, research, positioning, messaging, standalone brand voice, visual tokens, review, and GTM.",
+  "author": {
+    "name": "Shashank SN",
+    "url": "https://github.com/shashank-sn"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/shashank-sn/brand-os-skills",
+  "repository": "https://github.com/shashank-sn/brand-os-skills",
+  "keywords": [
+    "brand",
+    "branding",
+    "positioning",
+    "messaging",
+    "brand-voice",
+    "visual-identity",
+    "gtm",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}

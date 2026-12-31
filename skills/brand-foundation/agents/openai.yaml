@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Foundation"
+  short_description: "Locks unit economics, decision-forcing strategy, trade-off values, POV/refusals, architecture, and naming."
+  default_prompt: "Use /brand-foundation to establish our commercial bedrock, POV, and brand DNA."
+policy:
+  allow_implicit_invocation: false

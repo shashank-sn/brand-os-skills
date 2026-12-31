@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Grill"
+  short_description: "Runs relentless decision-tree interviews and hostile-prospect red-teaming to sharpen brand choices."
+  default_prompt: "Use $brand-grill to stress-test my positioning and ask only the decisions that matter."
+policy:
+  allow_implicit_invocation: true

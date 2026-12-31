@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Voice"
+  short_description: "Builds a simple standalone brand voice profile (voice.yaml, lexicon.yaml, voice-guide.md, writing-brief.json)."
+  default_prompt: "Use /brand-voice to build our standalone brand voice profile from samples or scratch."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+{
+  "name": "brand-os-skills",
+  "version": "1.0.0",
+  "description": "Open-source Brand OS agent skills for brand strategy, positioning, messaging, standalone brand voice, visual tokens, verification, and GTM governance.",
+  "license": "MIT",
+  "skills": "./skills"
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Discover & Audit"
+  short_description: "Audits existing brand assets for sameness, Brand Debt, BSI, framing, trust motives, and stale proof."
+  default_prompt: "Use /brand-discover-audit to inspect my existing brand assets and pinpoint the #1 bottleneck."
+policy:
+  allow_implicit_invocation: false

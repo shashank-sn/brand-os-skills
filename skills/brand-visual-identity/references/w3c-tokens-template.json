@@ -1,0 +1,40 @@
+{
+  "$schema": "https://www.designtokens.org/tr/drafts/format/",
+  "color": {
+    "primitive": {
+      "slate": {
+        "50": { "$value": "#f8fafc", "$type": "color" },
+        "900": { "$value": "#0f172a", "$type": "color" }
+      },
+      "teal": {
+        "700": { "$value": "#0f766e", "$type": "color" }
+      },
+      "white": { "$value": "#ffffff", "$type": "color" }
+    },
+    "semantic": {
+      "ground": { "$value": "{color.primitive.slate.50}", "$type": "color" },
+      "surface": { "$value": "{color.primitive.white}", "$type": "color" },
+      "ink": { "$value": "{color.primitive.slate.900}", "$type": "color" },
+      "accent": { "$value": "{color.primitive.teal.700}", "$type": "color" },
+      "accentInk": { "$value": "{color.primitive.white}", "$type": "color" }
+    }
+  },
+  "font": {
+    "display": { "$value": "'Inter', system-ui, sans-serif", "$type": "fontFamily" },
+    "body": { "$value": "'Inter', system-ui, sans-serif", "$type": "fontFamily" }
+  },
+  "space": {
+    "unit": { "$value": "4px", "$type": "dimension" },
+    "card": { "$value": "24px", "$type": "dimension" }
+  },
+  "$extensions": {
+    "brand-os": {
+      "brandName": "Brand OS Starter Template",
+      "contrastPairs": [
+        { "name": "Body ink on ground", "fg": "{color.semantic.ink}", "bg": "{color.semantic.ground}", "minRatio": 4.5 },
+        { "name": "Body ink on surface", "fg": "{color.semantic.ink}", "bg": "{color.semantic.surface}", "minRatio": 4.5 },
+        { "name": "Accent button label", "fg": "{color.semantic.accentInk}", "bg": "{color.semantic.accent}", "minRatio": 4.5 }
+      ]
+    }
+  }
+}

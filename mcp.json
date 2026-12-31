@@ -1,0 +1,4 @@
+{
+  "$comment": "All Brand OS skills work 100% standalone offline with zero MCP servers required. Add optional integrations (such as Ellora for hosted brand voice profiles, or Monid / Treg for live research extraction) only if you use them.",
+  "mcpServers": {}
+}

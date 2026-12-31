@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Messaging"
+  short_description: "Builds a buyer-routed Messaging House, Raskin narrative, 3-type proof library, plain specs, and channel copy."
+  default_prompt: "Use /brand-messaging to create our Messaging House and homepage/channel copy."
+policy:
+  allow_implicit_invocation: false

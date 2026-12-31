@@ -1,0 +1,13 @@
+# Local-only private research archive (NEVER commit or push to public OSS repo)
+.research/
+
+# Built release archives (attach to GitHub Releases instead of committing binaries)
+dist/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS metadata
+.DS_Store

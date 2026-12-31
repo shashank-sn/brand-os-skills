@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Research"
+  short_description: "Maps JTBD, Four Forces, trigger-first ICPs, VoC pain banks, and Romaniuk Category Entry Points."
+  default_prompt: "Use /brand-research to build our JTBD, trigger-first ICP, VoC bank, and Priority CEPs."
+policy:
+  allow_implicit_invocation: false

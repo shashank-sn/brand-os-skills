@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Dogfood & Review"
+  short_description: "Runs black-box prospect audits, 4-gate verification, escalation triggers, and message-test plans."
+  default_prompt: "Use /brand-dogfood-review to audit this brand asset read-only and issue an Approve/Block verdict."
+policy:
+  allow_implicit_invocation: false

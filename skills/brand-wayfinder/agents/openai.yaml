@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Wayfinder"
+  short_description: "Manages a multi-session brand build with a Fog-of-War board, decision log, and Ripple Checks."
+  default_prompt: "Use /brand-wayfinder to initialize or update my brand strategy board."
+policy:
+  allow_implicit_invocation: false
