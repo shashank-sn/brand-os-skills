@@ -1,0 +1,11 @@
+{
+  "name": "brand-os-skills",
+  "version": "1.0.0",
+  "description": "14 agent skills for building and governing a company brand: audit, foundation, research, positioning, messaging, voice, visual tokens, review, and GTM.",
+  "author": { "name": "Shashank SN", "url": "https://github.com/shashank-sn" },
+  "homepage": "https://shashanksn.xyz",
+  "repository": "https://github.com/shashank-sn/brand-os-skills",
+  "license": "MIT",
+  "keywords": ["brand","branding","positioning","messaging","brand-voice","visual-identity","gtm","agent-skills"],
+  "skills": "./skills/"
+}
