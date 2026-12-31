@@ -4,7 +4,7 @@
   "description": "Open-source agent skill suite for building a company brand from scratch or fixing an existing one.",
   "type": "module",
   "bin": {
-    "brand-os-skills": "./bin/cli.mjs"
+    "brand-os-skills": "bin/cli.mjs"
   },
   "files": [
     "bin/",
