@@ -13,9 +13,9 @@ metadata:
 Keeps a full brand build or rebrand coherent across multiple sessions without losing decisions or cramming everything into one context window.
 
 ## 1. Scope & Hard Boundary
-- **Owns:** `brand/brand-board.md` (index, never a giant prose dump), `brand/brand.yaml`, `brand/decision-log.md`, and **Ripple Checks**.
-- **Does not own:** Deep domain deliverables. Run **at most 1 workstream per session**, then update the board and pause.
-- **Cognitive posture:** Calm program strategist. Plan and route — don't silently build downstream assets.
+- **Owns:** `brand/brand-board.md` (index, never a giant prose dump), `brand/brand.yaml`, `brand/decision-log.md`, **Ripple Checks**, and parent orchestration (invoking domain Tier B workflows in order).
+- **Does not own:** Writing domain deliverables inline without loading the owning workflow. Always invoke the owning `skills/<workflow>/SKILL.md` and execute its gates and scripts, pausing at human trade-off gates or when the user asks to stop after one stage.
+- **Cognitive posture:** Calm program orchestrator. Track state, invoke the right workflow, verify outputs, and pause only at irreversible decisions.
 
 ## 2. Evidence & Epistemic Rules
 - Every board row carries `confidence: validated | researched | assumed`.
@@ -26,7 +26,7 @@ Read `brand/brand-board.md` and `brand/brand.yaml` if they exist.
 - If missing: call `brand-grill` (≤4 questions) to establish company name, business model, stage, entry mode (`greenfield` / `brownfield`), and immediate priority.
 - If existing: summarize `Decisions so far` in 3–5 bullets and ask which single frontier workstream to tackle this session.
 
-## 4. Numbered Workflow
+## 4. Numbered Orchestration Workflow
 > STOP. Read `references/board-and-ripple-template.md` before initializing or updating `brand/brand-board.md`.
 
 1. **Map the Four Zones** inside `brand/brand-board.md`:
@@ -35,10 +35,11 @@ Read `brand/brand-board.md` and `brand/brand.yaml` if they exist.
    - `Not yet specified` (in-scope fog too early to lock)
    - `Out of scope` (explicitly closed — never silently drifts back in)
 2. **Initialize / Update `brand/brand.yaml`** (matching `brand-os` schema).
-3. **Run Ripple Check** whenever the user changes an upstream decision (Target ICP, Competitive Alternative, Core Position, POV, Pricing Tier, or Visual Code):
+3. **Invoke the Next Unblocked Workflow:** Load the owning `skills/<workflow>/SKILL.md` for the active frontier item (default sequence: `brand-discover-audit` [brownfield] / `brand-foundation` → `brand-research` → `brand-positioning` → `brand-messaging`, `brand-voice`, `brand-visual-identity` → `brand-dogfood-review` → `brand-gtm-governance`). Execute its `STOP. Read references/...` gates and verification scripts instead of improvising inline.
+4. **Update State & Run Ripple Check** after each stage finishes or whenever the user changes an upstream decision (Target ICP, Competitive Alternative, Core Position, POV, Pricing Tier, or Visual Code):
    - Trace every downstream artifact affected (`positioning.yaml`, `messaging.md`, `voice.yaml`, `tokens.json`, `battlecards.md`).
    - Mark affected rows `STALE — RIPPLE REQUIRED` on the board and ask the user whether to revise, keep, or defer each one.
-4. **Log Decision + Rejected Alternative** in `brand/decision-log.md` (date, decision, rejected option, evidence).
+5. **Log Decision + Rejected Alternative** in `brand/decision-log.md` (date, decision, rejected option, evidence).
 
 ## 5. Anti-Rationalization Table
 
@@ -58,5 +59,5 @@ python3 skills/brand-os/scripts/validate_brand_pack.py brand/
 ```
 Confirm exit `0` and zero unresolved placeholders.
 
-## 8. Handoff
-Recommend the **single next unblocked Tier B workflow** (1 line explaining why) and stop for the user to invoke it.
+## 8. Continuation & Handoff
+After updating `brand/brand-board.md`, `brand/brand.yaml`, and `brand/decision-log.md`, either **invoke the next unblocked `skills/<workflow>/SKILL.md` directly** (when running an end-to-end build) or pause at a `HITL` trade-off gate and summarize the single next workflow you are ready to run.
