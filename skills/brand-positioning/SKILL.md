@@ -57,8 +57,8 @@ Call `brand-grill` for missing upstream inputs only: (1) happiest customers & jo
 
 ## 7. Verification Gate
 ```bash
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
-python3 skills/brand-os/scripts/brand_lint.py brand/positioning.md
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/brand_lint.py brand/positioning.md
 ```
 Fix every `BLOCK` / `Red` finding and confirm exit `0`. Note any `stale_evidence` or `review_required` claims explicitly.
 

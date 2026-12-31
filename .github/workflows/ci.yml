@@ -24,5 +24,8 @@ jobs:
       - name: Verify skills & denylist
         run: python3 scripts/build_packages.py --verify
 
+      - name: Check relative skill paths
+        run: python3 scripts/check_skill_paths.py
+
       - name: Validate eval trigger suite
         run: python3 evals/run_eval.py --check-triggers

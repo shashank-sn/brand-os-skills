@@ -65,9 +65,9 @@ If `brand/positioning.yaml` is missing, warn that messaging will be `Hypothesis-
 
 ## 7. Verification Gate
 ```bash
-python3 skills/brand-os/scripts/brand_lint.py brand/messaging.md \
+python3 ../brand-os/scripts/brand_lint.py brand/messaging.md \
   --lexicon brand/lexicon.yaml --voice brand/voice.yaml
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
 ```
 Confirm exit `0` and verify every number verbatim against `brand/facts.csv`.
 

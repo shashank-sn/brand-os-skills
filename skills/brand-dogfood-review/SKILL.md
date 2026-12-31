@@ -28,8 +28,8 @@ Verifies **real shipped outputs** before launch — never rubber-stamping prose 
 
 1. **Run Automated Gates:**
    ```bash
-   python3 skills/brand-os/scripts/validate_brand_pack.py brand/
-   python3 skills/brand-os/scripts/brand_lint.py <target_file> \
+   python3 ../brand-os/scripts/validate_brand_pack.py brand/
+   python3 ../brand-os/scripts/brand_lint.py <target_file> \
      --lexicon brand/lexicon.yaml --voice brand/voice.yaml
    ```
    *(If reviewing visual tokens, also run `check_tokens_contrast.py brand/tokens.json`.)*

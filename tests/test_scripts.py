@@ -244,6 +244,26 @@ rules:
                 b = run_script("build_brand_tokens.py", str(tpl), "--out-dir", td)
                 self.assertEqual(b.returncode, 0, b.stdout + b.stderr)
 
+    def test_check_skill_paths_guard(self) -> None:
+        guard = ROOT / "scripts" / "check_skill_paths.py"
+        ok = subprocess.run([sys.executable, str(guard)], capture_output=True, text=True, check=False)
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "skills" / "brand-os" / "scripts").mkdir(parents=True)
+            (d / "skills" / "brand-os" / "scripts" / "real.py").write_text("", encoding="utf-8")
+            (d / "skills" / "brand-voice").mkdir(parents=True)
+            (d / "skills" / "brand-voice" / "SKILL.md").write_text(
+                "Run python3 skills/brand-os/scripts/real.py\n"
+                "Run python3 ../brand-os/scripts/missing.py\n",
+                encoding="utf-8",
+            )
+            bad = subprocess.run([sys.executable, str(guard), "--root", str(d)], capture_output=True, text=True, check=False)
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("skills/brand-os/", bad.stderr)
+            self.assertIn("missing.py", bad.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

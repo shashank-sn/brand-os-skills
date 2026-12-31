@@ -45,7 +45,7 @@ If no raw voice-of-customer data is provided, call `brand-grill` (≤4 Qs) to ga
    - Filter with the **3 C's** (*Credibility, Competitiveness, Commonality/Currency*).
    - If a survey CSV is available, run:
      ```bash
-     python3 skills/brand-os/scripts/cep_metrics.py <survey.csv>
+     python3 ../brand-os/scripts/cep_metrics.py <survey.csv>
      ```
    - Lock **5–8 Priority CEPs** and enforce **strictly 1 CEP per creative execution**.
 5. **Attach Validation Instrument:** Append 12 Mom-Test-compliant questions (Current Customers, Lost Deals, Non-Customers) whenever confidence < `validated`.
@@ -65,7 +65,7 @@ If no raw voice-of-customer data is provided, call `brand-grill` (≤4 Qs) to ga
 
 ## 7. Verification Gate
 ```bash
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
 ```
 And confirm `cep_metrics.py` exits `0` whenever a survey CSV exists.
 

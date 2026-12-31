@@ -56,7 +56,7 @@ Read `brand/brand.yaml`, `brand/brand-board.md`, `brand/positioning.yaml`, and `
 - `brand/roadmap-90d.md`, `brand/launch-plan.md`, `brand/health-dashboard.md`, `brand/brand-taste.md`, `brand/debrief-log.md`.
 
 ## 7. Verification Gate
-Run `python3 skills/brand-os/scripts/validate_brand_pack.py brand/` (and `brand_health_score.py` if scores JSON exists). Confirm exit `0`.
+Run `python3 ../brand-os/scripts/validate_brand_pack.py brand/` (and `brand_health_score.py` if scores JSON exists). Confirm exit `0`.
 
 ## 8. Board Update & Handoff
 Log quarterly verdict (`Hold | Sharpen | Pivot`) on `brand/brand-board.md` and `brand/decision-log.md`.

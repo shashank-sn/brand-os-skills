@@ -37,8 +37,8 @@ If the brand has existing working visual equity (logos/colors customers already 
    Start from `references/w3c-tokens-template.json`. Discipline: **1 ground + 1 ink + 1 primary accent** (status colors only where rendered), **max 2 font families**, **≤5 scale steps**, unitless line heights, explicit `contrastPairs` under `$extensions.brand-os`.
 6. **Compile & Verify Specimen:**
    ```bash
-   python3 skills/brand-os/scripts/check_tokens_contrast.py brand/tokens.json
-   python3 skills/brand-os/scripts/build_brand_tokens.py brand/tokens.json
+   python3 ../brand-os/scripts/check_tokens_contrast.py brand/tokens.json
+   python3 ../brand-os/scripts/build_brand_tokens.py brand/tokens.json
    ```
    Open/inspect `brand/specimen.html` and verify light & dark mark readability at favicon, header, and hero scales.
 7. **AI-Image Brand Style Grammar:** Append a crisp prompt recipe (lighting, palette, framing, negative tropes) so generated visuals stay cohesive.
@@ -57,7 +57,7 @@ If the brand has existing working visual equity (logos/colors customers already 
 - `brand/tokens.json` → compiled `brand/tokens.css`, `brand/DESIGN.md`, `brand/specimen.html`
 
 ## 7. Verification Gate
-`python3 skills/brand-os/scripts/check_tokens_contrast.py brand/tokens.json` MUST exit `0` (all declared pairs meet WCAG 2.1 AA `4.5:1` body / `3:1` large UI).
+`python3 ../brand-os/scripts/check_tokens_contrast.py brand/tokens.json` MUST exit `0` (all declared pairs meet WCAG 2.1 AA `4.5:1` body / `3:1` large UI).
 
 ## 8. Board Update & Handoff
 Update `brand/brand-board.md` and hand off to `/brand-dogfood-review`.

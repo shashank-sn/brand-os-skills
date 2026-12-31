@@ -60,8 +60,8 @@ Read `brand/brand.yaml` and `brand/audit-report.md` if present. Call `brand-gril
 
 ## 7. Verification Gate
 ```bash
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
-python3 skills/brand-os/scripts/brand_lint.py brand/strategy.md
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/brand_lint.py brand/strategy.md
 ```
 Confirm exit `0` and zero naked adjective values.
 
