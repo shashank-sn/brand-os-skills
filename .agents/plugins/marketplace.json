@@ -1,0 +1,12 @@
+{
+  "name": "shashank-sn",
+  "interface": { "displayName": "Shashank SN" },
+  "plugins": [
+    {
+      "name": "brand-os-skills",
+      "source": { "source": "local", "path": "." },
+      "policy": { "installation": "AVAILABLE", "authentication": "NONE" },
+      "category": "Productivity"
+    }
+  ]
+}
