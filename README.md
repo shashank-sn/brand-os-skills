@@ -1,8 +1,49 @@
 # brand os skills
 
+[![skills.sh](https://skills.sh/b/shashank-sn/brand-os-skills)](https://skills.sh/shashank-sn/brand-os-skills)
+[![CI](https://github.com/shashank-sn/brand-os-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/shashank-sn/brand-os-skills/actions/workflows/ci.yml)
+
 a free set of ai agent skills that help you build a company brand from scratch or fix an existing one.
 
 most ai brand prompts give you generic taglines, made-up customer personas, and vague style guides that sit in a folder and never get used. these skills push back on weak ideas, keep everything tied to real facts, and save your positioning, messaging, voice, and colors in one clean `brand/` folder so your team and your ai tools actually stay consistent.
+
+
+## install
+
+| agent | command | updates itself |
+| --- | --- | --- |
+| claude code | `/plugin marketplace add shashank-sn/brand-os-skills` then `/plugin install brand-os-skills@brand-os-skills` | yes |
+| codex | `codex plugin marketplace add shashank-sn/brand-os-skills` then `codex plugin add brand-os-skills@shashank-sn` | yes |
+| cursor | add the repo as a plugin marketplace | yes |
+| gemini cli | `gemini extensions install https://github.com/shashank-sn/brand-os-skills` | no |
+| everything else | `npx skills add shashank-sn/brand-os-skills` | no |
+
+install the whole suite. the python checks live inside `brand-os` and the other skills call them from there.
+
+## what you get
+
+run one skill, get one folder. plain markdown plus yaml, so your team and your agents read the same source.
+
+```
+brand/
+  brand.yaml          the spine: what you sell, to whom, why you
+  positioning.yaml    the rules, not the essay: category, anti-positioning, proof
+  voice.yaml          measured from your own samples, not described by you
+  lexicon.yaml        canonical terms and banned words
+  tokens.json         w3c tokens, compiled to tokens.css + specimen.html
+  facts.csv           every claim tagged validated / researched / assumed
+```
+
+## first 10 minutes
+
+`brand-os` asks three questions, what you are building and how it makes money, greenfield or an existing brand, and what hurts right now. then it prints a one-screen route plan and runs the matching workflow. on a live site it audits before it writes anything.
+
+## why this is not a prompt pack
+
+- every skill has a stop-and-ask gate and an anti-rationalization table, so it refuses to invent a strategy in one reply
+- every strategic claim gets tagged `validated`, `researched` or `assumed`. no invented quotes, logos or benchmarks
+- 8 python scripts, standard library only, run as black boxes: `validate_brand_pack.py`, `brand_lint.py`, `analyze_voice_samples.py`, `cep_metrics.py`, `brand_health_score.py`, `ingest_brand.py`, `build_brand_tokens.py`, `check_tokens_contrast.py`
+- 7 unit tests, a 25-query trigger suite and a relative-path check in ci, so a skill that stops firing or points at a missing file gets caught
 
 ## workflow
 
@@ -35,12 +76,6 @@ domain workflows:
 - `/brand-visual-identity` audits category clichés, defines distinctive brand assets, and compiles w3c `tokens.json` into `tokens.css`, `DESIGN.md`, and `specimen.html` with wcag contrast checks.
 - `/brand-dogfood-review` runs cold-prospect site audits, 4-gate reviews, escalation triggers, and message test plans.
 - `/brand-gtm-governance` plans 90-day rollouts, launches, brand health tracking, quarterly reviews, and taste logs.
-
-## install
-
-```bash
-npx skills add shashank-sn/brand-os-skills
-```
 
 ## donate
 
