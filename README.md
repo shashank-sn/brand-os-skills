@@ -1,31 +1,18 @@
 # brand os skills
 
-open-source agent skills that turn brand work into one usable `brand/` folder. strategy, positioning, messaging, voice, visual tokens, and audits live in plain files you can actually reuse.
+a free set of ai agent skills that help you build a company brand from scratch or fix an existing one.
 
-most brand prompts give you generic taglines, fake personas, and adjective-soup voice guides. these skills force evidence first, call out weak claims, and pair every human strategy doc with machine-readable yaml, json, csv, or html checked by 8 stdlib python scripts.
+most ai brand prompts give you generic taglines, made-up customer personas, and vague style guides that sit in a folder and never get used. these skills push back on weak ideas, keep everything tied to real facts, and save your positioning, messaging, voice, and colors in one clean `brand/` folder so your team and your ai tools actually stay consistent.
 
 ## workflow
 
 two parent skills (`brand-os` and `/brand-wayfinder`) route and invoke the domain workflows directly. you ask once, and they load the right skill file, run the gates, and verify the output.
 
-```mermaid
-flowchart TD
-    start["brand request"] --> hub["brand-os (parent router)"]
-    hub --> wf["/brand-wayfinder (parent orchestrator)"]
-    hub --> s1["/brand-discover-audit"]
-    wf --> s1
-    wf --> s2["/brand-foundation"]
-    s1 --> s3["/brand-research"]
-    s2 --> s3
-    s3 --> s4["/brand-positioning"]
-    s4 --> s5["/brand-messaging"]
-    s4 --> s6["/brand-voice"]
-    s4 --> s7["/brand-visual-identity"]
-    s5 --> s8["/brand-dogfood-review"]
-    s6 --> s8
-    s7 --> s8
-    s8 --> s9["/brand-gtm-governance"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg">
+  <img alt="brand os skills workflow" src="docs/workflow-light.svg" width="680">
+</picture>
 
 ## skills
 
