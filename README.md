@@ -45,6 +45,22 @@ brand/
 - 8 python scripts, standard library only, run as black boxes: `validate_brand_pack.py`, `brand_lint.py`, `analyze_voice_samples.py`, `cep_metrics.py`, `brand_health_score.py`, `ingest_brand.py`, `build_brand_tokens.py`, `check_tokens_contrast.py`
 - 7 unit tests, a 25-query trigger suite and a relative-path check in ci, so a skill that stops firing or points at a missing file gets caught
 
+## what it catches
+
+the same brief, before and after. both verdicts below are the repo's own `brand_lint.py` output.
+
+before, what a brand prompt gives you:
+
+> Melody is the all-in-one, AI-powered scheduling platform that empowers independent music teachers to unlock their full potential. Seamlessly streamline your bookings, effortlessly foster deeper connections with your students, and elevate your studio to new heights. Our cutting-edge, robust solution leverages holistic insights to deliver a vibrant, world-class experience.
+
+`brand_lint.py` -> **FAIL**, 3 blocking findings: `ai-powered` and `elevate` as ai buzzwords, plus a cliche ai opener. `cutting-edge`, `robust`, `holistic` and `world-class` flagged as scaffolding.
+
+after, same brief, same facts:
+
+> Melody runs the admin side of a music studio: bookings, cancellations, reminders and invoices in one place. Set your hours once and students only see the slots that are actually free, so a teacher stops chasing texts between lessons.
+
+`brand_lint.py` -> **PASS**, 0 blocking findings.
+
 ## workflow
 
 two parent skills (`brand-os` and `/brand-wayfinder`) route and invoke the domain workflows directly. you ask once, and they load the right skill file, run the gates, and verify the output.
