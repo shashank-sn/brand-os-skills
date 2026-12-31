@@ -30,7 +30,7 @@ Removes generic AI fingerprints, scaffolding words, and hollow filler **without 
 
 1. Run the deterministic linter first:
    ```bash
-   python3 skills/brand-os/scripts/brand_lint.py <draft_path> \
+   python3 ../brand-os/scripts/brand_lint.py <draft_path> \
      --lexicon brand/lexicon.yaml --voice brand/voice.yaml
    ```
    *(Omit `--lexicon`/`--voice` if those files don't exist yet.)*
@@ -51,4 +51,4 @@ Removes generic AI fingerprints, scaffolding words, and hollow filler **without 
 - **Detect mode:** Table of `Line | Rule ID | Severity | Quote | Why it's weak`.
 
 ## 7. Verification Gate
-Re-run `python3 skills/brand-os/scripts/brand_lint.py` on the final edited file and confirm **0 Red findings** (exit `0`) before delivering. Report the exact separate sections — never average scores.
+Re-run `python3 ../brand-os/scripts/brand_lint.py` on the final edited file and confirm **0 Red findings** (exit `0`) before delivering. Report the exact separate sections — never average scores.

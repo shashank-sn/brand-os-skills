@@ -23,7 +23,7 @@ artifacts:
   design_md: brand/DESIGN.md
 ```
 - **Registry rule:** Register every generated file under `brand/` in `artifacts:` (checked by `validate_brand_pack.py`).
-- **Path rule:** Always use workspace-relative script paths (`skills/brand-os/scripts/...`) inside `brand/` docs — never absolute local user paths (`/Users/...` or `/home/...`).
+- **Path rule:** Always use skill-relative script paths (`../brand-os/scripts/...` from sibling skills, or `scripts/...` from `brand-os`) — never repo-root `skills/...` paths or absolute local user paths (`/Users/...` or `/home/...`).
 
 ## 2. `brand/positioning.yaml` (Machine-Enforceable Policy v1)
 ```yaml

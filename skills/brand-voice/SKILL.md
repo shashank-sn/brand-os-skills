@@ -31,7 +31,7 @@ Ask: *"Do you have 2–10 pieces of real writing that already sound like your br
 
 1. **Extract Baseline (Brownfield only):**
    ```bash
-   python3 skills/brand-os/scripts/analyze_voice_samples.py <samples_dir>
+   python3 ../brand-os/scripts/analyze_voice_samples.py <samples_dir>
    ```
    Copy the measured `stylometry` block (mean sentence length, variation, rhythm delta, heading case, POV ratio, question rate) straight into `brand/voice.yaml`.
 2. **Pick 3–4 Behavioral Principles (`X, never Y`):**
@@ -68,8 +68,8 @@ Ask: *"Do you have 2–10 pieces of real writing that already sound like your br
 
 ## 7. Verification Gate
 ```bash
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
-python3 skills/brand-os/scripts/brand_lint.py brand/voice-guide.md --lexicon brand/lexicon.yaml
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/brand_lint.py brand/voice-guide.md --lexicon brand/lexicon.yaml
 ```
 Confirm exit `0`. Run the **Three-Piece Same-Brand Test** on 3 sample outputs (`hero`, `email`, `error`).
 

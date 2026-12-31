@@ -16,7 +16,7 @@ Eliminates synonym cycling and cross-surface terminology drift. Gives both human
 - **Does not own:** Voice rhythm, tone axes, or full messaging copy.
 
 ## 2. Evidence Rules
-- Check existing docs/site via `python3 skills/brand-os/scripts/ingest_brand.py <dir>` before inventing terms.
+- Check existing docs/site via `python3 ../brand-os/scripts/ingest_brand.py <dir>` before inventing terms.
 - Prefer the words **customers already use verbatim** in `brand/voc-bank.md` over internal jargon.
 
 ## 3. Workflow
@@ -37,6 +37,6 @@ Eliminates synonym cycling and cross-surface terminology drift. Gives both human
 ## 5. Verification Gate
 Run:
 ```bash
-python3 skills/brand-os/scripts/validate_brand_pack.py brand/
+python3 ../brand-os/scripts/validate_brand_pack.py brand/
 ```
 Confirm zero placeholders and clean YAML formatting. Report locked terms and remaining open naming conflicts.

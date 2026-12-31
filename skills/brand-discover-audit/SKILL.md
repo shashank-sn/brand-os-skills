@@ -29,11 +29,11 @@ Ask for **either** (a) a local folder of exported website copy, HTML, decks, ema
 ## 4. Numbered Workflow
 > STOP. Read `references/source-trust-hierarchy.md` and `references/audit-rubrics.md` before scoring.
 
-1. **Ingest Live Assets:** Run `python3 skills/brand-os/scripts/ingest_brand.py <dir> --out brand/ingested-inventory.json`.
+1. **Ingest Live Assets:** Run `python3 ../brand-os/scripts/ingest_brand.py <dir> --out brand/ingested-inventory.json`.
 2. **Rank Sources by Trust:** Official current docs > live website > active sales deck > public social/emails > old PDFs/drafts. Log contradictions between surfaces (**Brand Debt**) and between internal manifesto vs. shipped copy (**Tolerance Gap**).
 3. **Run Quantitative Diagnostics:** Save scores to a temp JSON and run:
    ```bash
-   python3 skills/brand-os/scripts/brand_health_score.py <scores.json> --json
+   python3 ../brand-os/scripts/brand_health_score.py <scores.json> --json
    ```
    Covers:
    - **Brand Invisibility Audit (`/60`):** Messaging (`/20`) + Visual (`/20`) + Strategy (`/20`).
@@ -59,7 +59,7 @@ Ask for **either** (a) a local folder of exported website copy, HTML, decks, ema
 - Starter `brand/facts.csv` & `brand/voc-bank.md`
 
 ## 7. Verification Gate
-Run `python3 skills/brand-os/scripts/validate_brand_pack.py brand/` AND `python3 skills/brand-os/scripts/brand_lint.py <primary_homepage_copy>` to attach objective prose findings.
+Run `python3 ../brand-os/scripts/validate_brand_pack.py brand/` AND `python3 ../brand-os/scripts/brand_lint.py <primary_homepage_copy>` to attach objective prose findings.
 
 ## 8. Board Update & Handoff
 Route by score: `0–23` → `/brand-positioning` (Order Winners) | `24–35` → `/brand-positioning` (Blue Ocean) | `36–47` → `/brand-positioning` (Anti-Positioning) | `48–60` → `/brand-gtm-governance` (Quarterly Health Check). Flag severe missing ICP evidence → `/brand-research` first.
