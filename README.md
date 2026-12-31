@@ -52,18 +52,6 @@ Domain workflows:
 ## Install
 
 ```bash
-npx brand-os-skills
-```
-
-Installs all 14 skills into `.agents/skills/`. Pass `--claude` for `.claude/skills/`, `--codex` for `.codex/skills/`, or `--dir <path>` for a custom folder.
-
-```bash
-npm install -g brand-os-skills
-```
-
-Or via the Agent Skills CLI:
-
-```bash
 npx skills add shashank-sn/brand-os-skills
 ```
 
