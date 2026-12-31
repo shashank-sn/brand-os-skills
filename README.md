@@ -66,7 +66,6 @@ npx skills add shashank-sn/brand-os-skills
 ### Antigravity / Gemini CLI / OpenAI Codex
 - **Antigravity / Gemini CLI:** Install via `gemini-extension.json` or copy `skills/*` into `.agents/skills/`.
 - **OpenAI Codex:** Every skill includes `agents/openai.yaml` for native Codex discovery.
-- **Individual archives:** Pre-built `dist/brand-os-skills.plugin` and `dist/skills/<name>.skill` ZIPs are produced by `python3 scripts/build_packages.py --verify --build`.
 
 ## Optional Integrations (100% Standalone Without Them)
 
@@ -98,7 +97,7 @@ Every skill works completely offline using bundled Python stdlib scripts. If you
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 scripts/build_packages.py --verify --build
+python3 scripts/build_packages.py --verify
 ```
 
 ## Sources & Canonical Thinkers
