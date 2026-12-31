@@ -69,9 +69,9 @@ Ask: *"Do you have 2–10 pieces of real writing that already sound like your br
 ## 7. Verification Gate
 ```bash
 python3 ../brand-os/scripts/validate_brand_pack.py brand/
-python3 ../brand-os/scripts/brand_lint.py brand/voice-guide.md --lexicon brand/lexicon.yaml
+python3 ../brand-os/scripts/brand_lint.py brand/voice-guide.md --lexicon brand/lexicon.yaml --voice brand/voice.yaml
 ```
-Confirm exit `0`. Run the **Three-Piece Same-Brand Test** on 3 sample outputs (`hero`, `email`, `error`).
+Confirm exit `0` (wrap quoted anti-examples in inline backticks or `Don't` / `What we don't mean` table columns). Run the **Three-Piece Same-Brand Test** on 3 sample outputs (`hero`, `email`, `error`).
 
 ## 8. Board Update & Handoff
 Update `brand/brand-board.md` and hand off to `/brand-messaging` or `/brand-dogfood-review`.

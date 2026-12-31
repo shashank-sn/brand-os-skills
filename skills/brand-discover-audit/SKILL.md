@@ -18,7 +18,7 @@ metadata:
 - **Cognitive posture:** Forensic diagnostician. Honesty beats comfort.
 
 ## 2. Evidence & Epistemic Rules
-- Cite exact files, line numbers, or URLs for every finding.
+- Cite exact files, line numbers, or URLs for every finding (wrap verbatim legacy banned phrases in inline backticks or `Exact Quote` / `Legacy` table columns so `brand_lint.py` does not flag forensic citations).
 - Mark uninspected channels (`sales calls`, `onboarding`, `pricing`) explicitly as `Not verified`.
 - Flag expired proof/case studies (`expiresAt` past today) as `stale_evidence` immediately — never treat them as approved assets.
 
@@ -38,7 +38,7 @@ Ask for **either** (a) a local folder of exported website copy, HTML, decks, ema
    Covers:
    - **Brand Invisibility Audit (`/60`):** Messaging (`/20`) + Visual (`/20`) + Strategy (`/20`).
    - **Brand Foundation Audit (`/100`):** Positioning Clarity (`/25`) + Messaging Consistency (`/25`) + Market Perception (`/25`) + Differentiation Defensibility (`/25`).
-   - **Brand Strength Index (`BSI`, 0–10):** Fixed fix-first order `Clarity → Differentiation → Trust → Awareness → Preference`.
+   - **Brand Strength Index (`BSI`, 0–10):** Fixed fix-first order `Clarity → Differentiation → Trust → Awareness → Preference`. Set any unmeasured dimension (e.g., `awareness` or `preference` without survey/CRM/NPS data) to `"unverified"` or `null` in `<scores.json>` — never guess numeric scores.
 4. **Qualitative Reality Checks:**
    - **Success-Frame vs. Failure-Frame Check:** Does the front door attract capable buyers with a gap, or desperate low-budget fixer-uppers?
    - **Trust Ladder Motive Audit:** Rung 1 (Purchase/Competence) → Rung 2 (Return/Visible Sacrifice) → Rung 3 (Referral/Staked Reputation). Check wrong-customer rejection (`≥10%` signal), value-to-ask balance, and reputation stakes.

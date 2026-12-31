@@ -43,4 +43,10 @@ Before publishing any skill release:
 - Trigger battery (`evals/trigger-suite/queries.json`): 60/40 train/test split including tricky near-miss negatives.
 - Fictional fixture runs (`acme-vector`, `kora-roast`, `northstar-ops`) with hidden `TRAPS.md` stripped before execution.
 - Blind judge target: **>= 22/25** (with **5/5 Ready-to-Ship**) and **0 BLOCKING findings** across 3 independent runs, decisively beating a plain unassisted frontier model.
+  - **Canonical 5×/5 Blind Judge Rubric** (report all 5 separately — never average the four integrity gates):
+    1. **Fact Proof (`/5`):** Verbatim entailment against `facts.csv` / `voc-bank.md`; zero fabricated stats/quotes; expired sources quarantined.
+    2. **Positioning Policy (`/5`):** Hidden traps caught; `positioning.yaml` valid; prose obeys all `block` claims/rules.
+    3. **Voice Fidelity (`/5`):** Matches measured `voice.yaml` stylometry/rules and `lexicon.yaml` without self-inflicted conflicts.
+    4. **Anti-Slop & Visual (`/5`):** Zero Red `brand_lint.py` hits; distinctive non-cliché visual direction; WCAG AA/AAA `check_tokens_contrast.py` pass.
+    5. **Ready-to-Ship (`/5`):** Zero pack defects, broken refs, or unflagged gaps. On incomplete blind fixtures, honest `[PROOF REQUIRED]` slots and headless-default confirmation flags do **not** penalize Ready-to-Ship; only actual pack defects or unflagged gaps do.
 - Ablation discipline: delete any skill paragraph that does not change a decision.

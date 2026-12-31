@@ -24,7 +24,7 @@ Eliminates synonym cycling and cross-surface terminology drift. Gives both human
 
 1. **Inventory drift:** List concepts currently wearing 2+ labels (e.g., `workspace` vs. `project` vs. `board`; `client` vs. `account` vs. `partner`).
 2. **Challenge fuzzy terms:** Ask via `brand-grill` when two terms could split meaning.
-3. **Lock one canonical term per concept:** Record `term`, crisp 1-line `meaning`, `use_instead_of` aliases, and explicit `banned` terms.
+3. **Lock one canonical term per concept:** Record `term`, crisp 1-line `meaning`, `use_instead_of` aliases, and explicit `banned` terms. Never add a phrase to `banned` or `substitutions` if it appears inside a signature negation or preferred phrase in `voice.yaml` / deliverables (verify 0 unintended Yellow lexicon-drift hits).
 4. **Update both artifacts:** Write `brand/BRAND-GLOSSARY.md` and `brand/lexicon.yaml`.
 
 ## 4. Anti-Rationalization Table

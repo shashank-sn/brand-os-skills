@@ -7,6 +7,7 @@ Emits SEPARATE, UN-AVERAGED sections:
 3. Vagueness & Generic Onlyness Checks
 4. Canonical Lexicon Drift (against brand/lexicon.yaml)
 5. Sentence Rhythm Bars & Voice Range Drift (against brand/voice.yaml)
+6. Positioning Policy Drift (against brand/positioning.yaml blocked/prohibited claims)
 
 Exit codes: 0 = no blocking (Red) hits, 1 = Red hits present.
 """
@@ -77,11 +78,11 @@ def _mask_markdown(text: str) -> list[tuple[int, str]]:
             if all(re.fullmatch(r":?-+:?", c) or c == "" for c in cells):
                 out.append((idx, stripped))
                 continue
-            header_like = any(re.search(r"^(?:don'?t|avoid|never\s+say|legacy|bad\s+example|before|rejected)\b", c, re.IGNORECASE) for c in cells)
+            header_like = any(re.search(r"^(?:don'?t|avoid|never\s+say|legacy|bad\s+example|before|rejected|exact\s+quote|quoted|anti[- ]?example|offending|current\s+copy|old\s+copy|what\s+we\s+don'?t\s+mean)\b", c, re.IGNORECASE) for c in cells)
             if header_like and not dont_cols:
                 dont_cols = {
                     ci for ci, c in enumerate(cells)
-                    if re.search(r"^(?:don'?t|avoid|never\s+say|legacy|bad\s+example|before|rejected)\b", c, re.IGNORECASE)
+                    if re.search(r"^(?:don'?t|avoid|never\s+say|legacy|bad\s+example|before|rejected|exact\s+quote|quoted|anti[- ]?example|offending|current\s+copy|old\s+copy|what\s+we\s+don'?t\s+mean)\b", c, re.IGNORECASE)
                 }
                 continue
             if dont_cols:
@@ -130,13 +131,19 @@ def _word_count(sentence: str) -> int:
     return len(re.findall(r"\b[\w'-]+\b", sentence))
 
 
-def lint_text(text: str, lexicon_path: Path | None = None, voice_path: Path | None = None) -> dict[str, Any]:
+def lint_text(
+    text: str,
+    lexicon_path: Path | None = None,
+    voice_path: Path | None = None,
+    positioning_path: Path | None = None,
+) -> dict[str, Any]:
     lines = _mask_markdown(text)
     scaffolding_hits: list[dict[str, Any]] = []
     slop_hits: list[dict[str, Any]] = []
     vagueness_hits: list[dict[str, Any]] = []
     lexicon_hits: list[dict[str, Any]] = []
     voice_cues: list[dict[str, Any]] = []
+    positioning_hits: list[dict[str, Any]] = []
 
     for ln, line in lines:
         low = line.lower()
@@ -213,15 +220,15 @@ def lint_text(text: str, lexicon_path: Path | None = None, voice_path: Path | No
             else:
                 rhythm["over_35"] += 1
 
-    if voice_path and voice_path.exists() and lengths:
+    if voice_path and voice_path.exists():
         voice = load_data(voice_path)
         if isinstance(voice, dict):
             stylo = voice.get("stylometry") or {}
-            if isinstance(stylo, dict):
+            if isinstance(stylo, dict) and lengths:
                 target_mean = stylo.get("sentence_length_mean")
                 target_std = stylo.get("sentence_length_std") or 5.0
                 if isinstance(target_mean, (int, float)):
-                    allowed_delta = max(8.0, 2.2 * float(target_std))
+                    allowed_delta = max(5.0, min(8.0, 1.5 * float(target_std)))
                     actual_delta = abs(rhythm["mean_words"] - float(target_mean))
                     if actual_delta > allowed_delta:
                         voice_cues.append({
@@ -231,6 +238,16 @@ def lint_text(text: str, lexicon_path: Path | None = None, voice_path: Path | No
                             "target": target_mean,
                             "note": f"Drift {actual_delta:.1f}w exceeds allowed band ±{allowed_delta:.1f}w",
                         })
+                if stylo.get("emdash_per_1k") == 0:
+                    emdash_count = sum(line.count("—") for _, line in lines)
+                    if emdash_count >= 3:
+                        voice_cues.append({
+                            "severity": "Yellow",
+                            "metric": "emdash_drift",
+                            "actual": emdash_count,
+                            "target": 0,
+                            "note": f"Found {emdash_count} em-dashes vs measured baseline 0.0 per 1k words",
+                        })
             avoid_phrases = voice.get("avoid_phrases") or []
             if isinstance(avoid_phrases, list):
                 for ln, line in lines:
@@ -239,12 +256,41 @@ def lint_text(text: str, lexicon_path: Path | None = None, voice_path: Path | No
                         if isinstance(ph, str) and ph.strip() and re.search(rf"\b{re.escape(ph.strip().lower())}\b", low):
                             voice_cues.append({"severity": "Red", "metric": "avoid_phrase", "line": ln, "phrase": ph, "note": "Explicit voice avoid-list match"})
 
+    # Positioning Policy Drift (prohibited or enforcement=block claims)
+    if positioning_path and positioning_path.exists():
+        pos = load_data(positioning_path)
+        if isinstance(pos, dict):
+            claims = pos.get("claims") or []
+            if isinstance(claims, list):
+                for claim in claims:
+                    if not isinstance(claim, dict):
+                        continue
+                    c_status = str(claim.get("status") or "").lower()
+                    c_enf = str(claim.get("enforcement") or "").lower()
+                    if c_status != "prohibited" and c_enf != "block":
+                        continue
+                    raw_name = str(claim.get("name") or "")
+                    phrase = re.sub(r"\s*\[[^\]]*\]", "", raw_name).strip().strip("\"'")
+                    if len(phrase) < 8 or len(phrase.split()) < 2:
+                        continue
+                    pat = re.compile(rf"\b{re.escape(phrase.lower())}\b")
+                    for ln, line in lines:
+                        if pat.search(line.lower()):
+                            positioning_hits.append({
+                                "line": ln,
+                                "severity": "Red",
+                                "claim_id": claim.get("id") or "unknown",
+                                "phrase": phrase,
+                                "note": f"Matches blocked positioning claim ({c_status or 'unspecified'}/{c_enf or 'unspecified'})",
+                            })
+
     red_count = (
         sum(1 for h in scaffolding_hits if h["severity"] == "Red")
         + sum(1 for h in slop_hits if h["severity"] == "Red")
         + sum(1 for h in vagueness_hits if h["severity"] == "Red")
         + sum(1 for h in lexicon_hits if h["severity"] == "Red")
         + sum(1 for h in voice_cues if h["severity"] == "Red")
+        + sum(1 for h in positioning_hits if h["severity"] == "Red")
     )
 
     return {
@@ -255,6 +301,7 @@ def lint_text(text: str, lexicon_path: Path | None = None, voice_path: Path | No
         "vagueness_and_onlyness": vagueness_hits,
         "lexicon_drift": lexicon_hits,
         "voice_drift_cues": voice_cues,
+        "positioning_policy_drift": positioning_hits,
         "rhythm": rhythm,
     }
 
@@ -279,6 +326,8 @@ def format_markdown(report: dict[str, Any], target: str) -> str:
     lines += ["", "## 5. Voice Drift & Sentence Rhythm"]
     lines.append(f"- Sentences: **{r['sentences']}** | Mean: **{r['mean_words']}w** | Std: **{r['std_words']}w** | Punch (3–7w): {r['punch_3_7']} | Default (8–18w): {r['default_8_18']} | Coil (22–35w): {r['coil_22_35']} | Over 35w: {r['over_35']}")
     lines += [f"- [{h['severity']}] {h['metric']}: {h['note']}" for h in report["voice_drift_cues"]] or ["- No voice drift cues"]
+    lines += ["", "## 6. Positioning Policy Drift"]
+    lines += [f"- [{h['severity']}] L{h['line']} ({h['claim_id']}): `{h['phrase']}` — {h['note']}" for h in report.get("positioning_policy_drift", [])] or ["- None"]
     return "\n".join(lines)
 
 
@@ -287,6 +336,7 @@ def main() -> int:
     ap.add_argument("input_file", help="Path to Markdown or text file to lint")
     ap.add_argument("--lexicon", help="Optional path to brand/lexicon.yaml")
     ap.add_argument("--voice", help="Optional path to brand/voice.yaml")
+    ap.add_argument("--positioning", help="Optional path to brand/positioning.yaml")
     ap.add_argument("--json", action="store_true", help="Emit JSON output")
     args = ap.parse_args()
 
@@ -295,6 +345,7 @@ def main() -> int:
         path.read_text(encoding="utf-8"),
         Path(args.lexicon) if args.lexicon else None,
         Path(args.voice) if args.voice else None,
+        Path(args.positioning) if args.positioning else None,
     )
     if args.json:
         print(json.dumps(report, indent=2))

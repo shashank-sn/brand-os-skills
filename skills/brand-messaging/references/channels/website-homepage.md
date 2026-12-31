@@ -6,7 +6,7 @@
    - H1 (`<= 42 chars` target or tight 1 line): literal outcome or mechanism
    - Subhead (1–2 sentences): *what it is*, *who it's for*, *what workflow pain it removes*, *how it differs*
    - Primary CTA + low-friction secondary proof link (docs/benchmark/interactive demo)
-2. **Problem / Status Quo Cost:** Concrete failure of the current workaround (`pgvector`, spreadsheets, inertia).
+2. **Problem / Status Quo Cost:** Concrete failure of the current workaround (legacy extensions, spreadsheets, inertia).
 3. **Mechanism & 3 Value Pillars:** Each pillar = `Claim + How it works + Proof ID`.
 4. **Plain-Facts Spec Block:** Pricing model, deployment, limits, integrations, security — quotable by humans and AI search.
 5. **Anti-Positioning ("Who This Isn't For"):** 2–3 sharp lines pre-qualifying best-fit buyers.
