@@ -1,0 +1,66 @@
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "package.json"
+      - "bin/**"
+      - "skills/**"
+      - "README.md"
+      - "LICENSE"
+      - "STANDARD.md"
+      - "OWNERS.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run unit tests & verify skills
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/build_packages.py --verify
+          rm -rf skills/brand-os/scripts/__pycache__ tests/__pycache__
+
+      - name: Resolve version to publish
+        id: version
+        run: |
+          PKG_VER=$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync('package.json','utf8')).version);")
+          LIVE_VER=$(npm view brand-os-skills version 2>/dev/null || echo "")
+          echo "Package version: $PKG_VER | Live npm version: ${LIVE_VER:-none}"
+          if [ -n "$LIVE_VER" ] && [ "$PKG_VER" = "$LIVE_VER" ]; then
+            NEXT_VER=$(node -e "const [a,b,c] = '$LIVE_VER'.split('.').map(Number); console.log([a,b,c+1].join('.'));")
+            npm version "$NEXT_VER" --no-git-tag-version
+            echo "Bumped version to $NEXT_VER for automatic publish"
+          fi
+          OUT_VER=$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync('package.json','utf8')).version);")
+          echo "publish_version=$OUT_VER" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "${NPM_TOKEN}" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+          fi
+          npm publish --access public --provenance --registry=https://registry.npmjs.org
+          echo "Published brand-os-skills@${{ steps.version.outputs.publish_version }}"
