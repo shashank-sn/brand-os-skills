@@ -147,6 +147,53 @@ rules:
             self.assertNotIn("R16", rules)
             self.assertIn("R17", rules)
 
+            # Verify --positioning catches blocked claims and --voice catches avoid_phrases on heading/table-only files + em-dash drift
+            pos = d / "positioning.yaml"
+            pos.write_text(
+                "schemaVersion: '1'\nid: demo\nname: Demo\nversion: 1\ndefaultLocale: en\n"
+                "claims:\n"
+                "  - id: clm-block\n    name: Better than instant [PROOF REQUIRED]\n    kind: comparison\n    status: review_required\n    enforcement: block\n",
+                encoding="utf-8",
+            )
+            voice = d / "voice.yaml"
+            voice.write_text(
+                "brand: Demo\navoid_phrases:\n  - secret sauce\nstylometry:\n  sentence_length_mean: 10.0\n  sentence_length_std: 4.0\n  emdash_per_1k: 0.0\n",
+                encoding="utf-8",
+            )
+            contra = d / "contra.md"
+            contra.write_text(
+                "Our concentrate is better than instant every afternoon — crisp — cold — ready.\n",
+                encoding="utf-8",
+            )
+            res_c = run_script("brand_lint.py", str(contra), "--positioning", str(pos), "--voice", str(voice), "--json")
+            self.assertEqual(res_c.returncode, 1)
+            cdata = json.loads(res_c.stdout)
+            self.assertEqual(len(cdata["positioning_policy_drift"]), 1)
+            self.assertEqual(cdata["positioning_policy_drift"][0]["claim_id"], "clm-block")
+            self.assertIn("emdash_drift", {c["metric"] for c in cdata["voice_drift_cues"]})
+
+            heading_only = d / "headings.md"
+            heading_only.write_text("# Our Secret Sauce\n", encoding="utf-8")
+            res_h = run_script("brand_lint.py", str(heading_only), "--voice", str(voice), "--json")
+            self.assertEqual(res_h.returncode, 1)
+            hdata = json.loads(res_h.stdout)
+            self.assertIn("avoid_phrase", {c["metric"] for c in hdata["voice_drift_cues"]})
+
+            # Verify Exact Quote / What we don't mean table columns are masked and tightened mean drift catches 16.5w vs 9.4w
+            audit_tbl = d / "audit_tbl.md"
+            audit_tbl.write_text(
+                "| Surface | Exact Quote | What we don't mean |\n"
+                "| :--- | :--- | :--- |\n"
+                "| Hero | AI-powered synergy for everyone | Delve into seamless empowerment |\n\n"
+                "Teams scaling past ten million in recurring revenue need clean pipeline routing across regional sales territories and partner channels every quarter.\n",
+                encoding="utf-8",
+            )
+            res_a = run_script("brand_lint.py", str(audit_tbl), "--voice", str(voice), "--json")
+            self.assertEqual(res_a.returncode, 0, res_a.stdout)
+            adata = json.loads(res_a.stdout)
+            self.assertEqual(adata["red_findings"], 0)
+            self.assertIn("sentence_length_mean", {c["metric"] for c in adata["voice_drift_cues"]})
+
     def test_analyze_voice_samples(self) -> None:
         samples = ROOT / "evals" / "fixtures" / "northstar-ops" / "samples"
         res = run_script("analyze_voice_samples.py", str(samples), "--json")

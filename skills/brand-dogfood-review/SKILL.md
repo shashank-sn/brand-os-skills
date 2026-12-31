@@ -18,7 +18,7 @@ Verifies **real shipped outputs** before launch — never rubber-stamping prose 
 - **Verdict options:** `Approve` | `Needs Revision` | `Block`.
 
 ## 2. Four Separate Gates (Never Average Into One Score)
-1. **Gate 1 — Fact & Proof Integrity:** Check every number, logo, quote, and comparison verbatim against `brand/facts.csv` and `brand/voc-bank.md`. Flag unverified or expired (`stale_evidence`) claims.
+1. **Gate 1 — Fact & Proof Integrity:** Run a **verbatim entailment check** on every number, logo, quote, and comparison against `brand/facts.csv` and `brand/voc-bank.md` — verify the cited fact proves the exact verb, qualifier, and scope (never stretch an alternatives list into a benchmark comparison, a single-ingredient exclusion into a full-ingredient claim, or one confidential client note into a general claim). Flag unverified or expired (`stale_evidence`) claims.
 2. **Gate 2 — Positioning Policy Check:** Check draft/page against `brand/positioning.yaml` rules (`missing_message`, `contradiction`, `unsupported_claim`, `stale_evidence`, `required_disclosure`, `campaign_drift`, `positioning_opportunity`).
 3. **Gate 3 — Voice, Lexicon & Anti-Slop Check:** Run `brand_lint.py` (separate sections for Scaffolding, AI-Slop, Vagueness, Lexicon Drift, and Rhythm/Voice Drift).
 4. **Gate 4 — 10 `HIGH` Escalation Triggers (`../brand-os/references/escalation-triggers.md`):** Any hit (`T1..T10`) immediately forces `Block`.
@@ -30,7 +30,8 @@ Verifies **real shipped outputs** before launch — never rubber-stamping prose 
    ```bash
    python3 ../brand-os/scripts/validate_brand_pack.py brand/
    python3 ../brand-os/scripts/brand_lint.py <target_file> \
-     --lexicon brand/lexicon.yaml --voice brand/voice.yaml
+     --lexicon brand/lexicon.yaml --voice brand/voice.yaml \
+     --positioning brand/positioning.yaml
    ```
    *(If reviewing visual tokens, also run `check_tokens_contrast.py brand/tokens.json`.)*
 2. **Black-Box Cold-Prospect Dogfood Pass:** Read the live site/export/funnel **as a skeptical stranger** who has never read internal docs. Append findings incrementally (`Surface | Exact Quote | Confusion/Friction | Severity | Repro`). Depth beats volume: 5 evidenced blockers beat 20 vague opinions.

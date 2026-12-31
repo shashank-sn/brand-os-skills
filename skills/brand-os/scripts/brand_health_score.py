@@ -102,7 +102,20 @@ def compute_scores(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Compute Brand OS diagnostic health scores.")
+    epilog = (
+        "Expected JSON/YAML input schema (include one or more top-level sections):\n"
+        "  {\n"
+        '    "bsi": {"clarity": 4, "differentiation": 5, "trust": 6, "awareness": "unverified", "preference": null},\n'
+        '    "invisibility": {"messaging": 8, "visual": 10, "strategy": 9},\n'
+        '    "foundation": {"positioning_clarity": 12, "messaging_consistency": 10, "market_perception": 15, "differentiation_defensibility": 11}\n'
+        "  }\n"
+        'Note: unmeasured BSI dimensions accept null or "unverified" and are excluded from the average.'
+    )
+    ap = argparse.ArgumentParser(
+        description="Compute Brand OS diagnostic health scores.",
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("input_file", help="Path to JSON or YAML score file")
     ap.add_argument("--json", action="store_true", help="Emit JSON output")
     args = ap.parse_args()

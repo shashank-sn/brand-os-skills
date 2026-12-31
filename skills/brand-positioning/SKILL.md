@@ -19,7 +19,7 @@ Synthesizes Ries & Trout (1972), April Dunford (2021), Stewart Butterfield (2013
 
 ## 2. Evidence & Epistemic Rules
 - Never fill in a mad-lib positioning statement before completing Steps 1–4.
-- Unverified founder guesses (`"probably 10x faster"`) go into `claims` as `status: review_required` (never `approved`) and are tagged `[PROOF REQUIRED]`.
+- Unverified founder guesses (`"probably 5x faster"`) go into `claims` as `status: review_required` (never `approved`) and are tagged `[PROOF REQUIRED]`.
 - Never carry expired sources (`expiresAt` past today) into `approved` claims.
 
 ## 3. Intake / Stop-and-Ask Gate
@@ -46,7 +46,7 @@ Call `brand-grill` for missing upstream inputs only: (1) happiest customers & jo
 
 | Excuse | Reality | Mandatory Protocol |
 | :--- | :--- | :--- |
-| "The founder wants a cool invented category name like 'Cognisphere Mesh'." | Unanchored invented nouns kill comprehension and force years of market education. | Flag Fluflommer risk; anchor in an existing searchable category first. |
+| "The founder wants a cool invented category name like 'HyperLattice OS'." | Unanchored invented nouns kill comprehension and force years of market education. | Flag Fluflommer risk; anchor in an existing searchable category first. |
 | "Let's put 'AI-powered' in the headline so buyers know we're modern." | Shared underlying models make "AI-powered" zero-differentiation table stakes. | Ban `"AI-powered"` as the position; anchor on mechanism, POV, or trust boundary. |
 | "We don't want to turn away any potential buyers." | Zero exclusions = invisible to best-fit buyers and high churn from wrong-fit deals. | Require Soft/Medium/Sharp anti-positioning before compiling `positioning.yaml`. |
 

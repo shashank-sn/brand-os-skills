@@ -47,8 +47,8 @@ If the brand has existing working visual equity (logos/colors customers already 
 
 | Excuse | Reality | Mandatory Protocol |
 | :--- | :--- | :--- |
-| "Warm cream + sage green + serif looks tasteful for this D2C beverage." | Identical to half the wellness/coffee shelf (`T3` Logo-Swap Failure). | Flag the cliché and propose a distinctive category-breaking territory. |
-| "The founder is bored of cobalt blue, let's scrap it." | Leadership boredom is a **False Trigger**; it resets Fame back to zero. | Audit real customer recognition before touching existing DBAs. |
+| "The default incumbent palette and trending serif look tasteful for this category." | Blending into the dominant shelf aesthetic fails the Logo-Swap Test (`T3`). | Flag the cliché and propose a distinctive category-breaking territory. |
+| "Leadership is bored of our primary brand color, let's scrap it." | Leadership boredom is a **False Trigger**; it resets Fame back to zero. | Audit real customer recognition before touching existing DBAs. |
 | "This light gray text looks readable enough." | Visual guesswork fails accessibility and mobile sunlight tests. | Require `check_tokens_contrast.py` exit `0`. |
 
 ## 6. Dual-Format Output Contract
