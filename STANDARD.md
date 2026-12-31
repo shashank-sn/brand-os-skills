@@ -6,8 +6,8 @@ Every skill in `shashank-sn/brand-os-skills` follows this open standard so the s
 
 | Tier | Always-Loaded Cost | Frontmatter Rule | Allowed Delegation |
 | :--- | :--- | :--- | :--- |
-| **Tier A (Model-Invoked Primitives)** | ~30–90 tokens each | NO `disable-model-invocation` flag; concise CSO `description` stating triggering symptoms only | May call scripts and references |
-| **Tier B (User-Invoked Workflows)** | **0 ambient tokens** | MUST set `disable-model-invocation: true`; clear 1-line human `description` | May invoke Tier A primitives; never invoke another Tier B workflow |
+| **Tier A (Model-Invoked Primitives)** | ~30–90 tokens each | NO `disable-model-invocation` flag; concise CSO `description` stating triggering symptoms only | May call scripts and references; parent orchestrator `brand-os` may load and invoke Tier B workflows |
+| **Tier B (User-Invoked Workflows)** | **0 ambient tokens** | MUST set `disable-model-invocation: true`; clear 1-line human `description` | May invoke Tier A primitives; only parent orchestrator `/brand-wayfinder` may invoke domain Tier B workflows (domain Tier B skills never invoke sibling Tier B skills directly) |
 
 ## 2. Six Hard Pass/Fail Gates
 

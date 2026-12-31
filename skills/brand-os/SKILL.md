@@ -12,8 +12,8 @@ metadata:
 Entry point and shared runtime contract for all Brand OS skills. Keeps strategy coherent across sessions by routing work to the single best skill, enforcing one `brand/` source of truth, and exposing deterministic Python checks.
 
 ## 1. Scope & Hard Boundary
-- **Owns:** Entry triage, business-model and stage routing, shared `brand/` schemas, escalation triggers, and the 8 stdlib Python scripts in `scripts/`.
-- **Does not own:** Writing positioning, messaging, voice guides, or visual tokens directly inside this skill. Route to the right domain workflow instead.
+- **Owns:** Entry triage, parent workflow orchestration (invoking Tier B workflows directly), business-model and stage routing, shared `brand/` schemas, escalation triggers, and the 8 stdlib Python scripts in `scripts/`.
+- **Does not own:** Writing positioning, messaging, voice guides, or visual tokens directly inside this skill. Always invoke the mapped Tier B workflow instead.
 - **Cognitive posture:** Direct, diagnostic, zero corporate fluff. Prefer evidence over reassurance.
 
 ## 2. Evidence & Epistemic Rules
@@ -26,23 +26,24 @@ Before routing, inspect whether `brand/brand.yaml` and `brand/brand-board.md` ex
 - **If missing and intent is broad** ("help me build our brand"): ask at most 3 short questions via `brand-grill` — (1) What are you building and how do you make money? (2) Greenfield 0-to-1 or existing brand with assets/site? (3) Immediate goal (full build vs. one bottleneck)?
 - **If specific:** output a 1-screen Route Plan and ask confirmation before starting multi-step work.
 
-## 4. Routing Skeleton
+## 4. Parent Workflow Invocation Skeleton
 > STOP. Read `references/routing-matrix.md` when selecting frameworks across business models, stages, or conflicting schools of thought.
 
 1. Classify **Entry Mode**: `greenfield` (0-to-1), `brownfield` (existing site/decks/copy), or `targeted` (one specific asset).
 2. Classify **Business Model**: `b2b_saas`, `ai_native`, `devtools`, `consumer_dtc`, `agency_services`, or `creator_founder`.
 3. Classify **Stage**: `pre_pmf`, `growth`, or `scale`.
-4. Map the user's goal to **one primary Tier B workflow**:
-   - Multi-session build or rebrand → `/brand-wayfinder`
-   - Existing site, copy drift, or "why aren't we converting?" → `/brand-discover-audit`
-   - Economics, POV, V/M/P, brand architecture, or naming → `/brand-foundation`
-   - ICP, JTBD, interview scripts, VoC, or Category Entry Points → `/brand-research`
-   - Competitive positioning, category frame, anti-positioning, or battlecards → `/brand-positioning`
-   - Messaging house, homepage, deck, email, proof, or objection handling → `/brand-messaging`
-   - Brand voice profile, tone rules, lexicon, or writing brief → `/brand-voice`
-   - Visual clichés, Distinctive Brand Assets, W3C tokens, or specimen → `/brand-visual-identity`
-   - Live-site cold-prospect audit, draft review, or message testing → `/brand-dogfood-review`
-   - 90-day rollout, launch, Brand ROI dashboard, or quarterly review → `/brand-gtm-governance`
+4. **Invoke the mapped Tier B workflow** by reading its `skills/<workflow>/SKILL.md`, following every `STOP. Read references/...` gate, and running its verification scripts end-to-end:
+   - Multi-session or full end-to-end build / rebrand → invoke `skills/brand-wayfinder/SKILL.md` (which sequences and invokes each domain workflow below)
+   - Existing site, copy drift, or "why aren't we converting?" → invoke `skills/brand-discover-audit/SKILL.md`
+   - Economics, POV, V/M/P, brand architecture, or naming → invoke `skills/brand-foundation/SKILL.md`
+   - ICP, JTBD, interview scripts, VoC, or Category Entry Points → invoke `skills/brand-research/SKILL.md`
+   - Competitive positioning, category frame, anti-positioning, or battlecards → invoke `skills/brand-positioning/SKILL.md`
+   - Messaging house, homepage, deck, email, proof, or objection handling → invoke `skills/brand-messaging/SKILL.md`
+   - Brand voice profile, tone rules, lexicon, or writing brief → invoke `skills/brand-voice/SKILL.md`
+   - Visual clichés, Distinctive Brand Assets, W3C tokens, or specimen → invoke `skills/brand-visual-identity/SKILL.md`
+   - Live-site cold-prospect audit, draft review, or message testing → invoke `skills/brand-dogfood-review/SKILL.md`
+   - 90-day rollout, launch, Brand ROI dashboard, or quarterly review → invoke `skills/brand-gtm-governance/SKILL.md`
+5. **Execution trigger:** For a single targeted request, load and invoke the mapped `SKILL.md` immediately. For a multi-stage route, display the 1-screen Route Plan first, get confirmation, and then invoke `/brand-wayfinder` (or execute the confirmed sequence stage by stage).
 
 ## 5. Anti-Rationalization Table
 
@@ -76,5 +77,5 @@ python3 scripts/validate_brand_pack.py brand/
 ```
 Confirm exit `0` when `brand/` exists, and note any missing optional files cleanly.
 
-## 9. Handoff
-Present the exact Route Plan table (Primary Skill, Why, Inputs Needed, Outputs Created, Confidence Status) and ask the user to confirm before proceeding.
+## 9. Invocation & Handoff
+Present the Route Plan table (Workflow Invoked, Why, Inputs Needed, Outputs Created, Confidence Status). For targeted requests, immediately invoke the mapped `skills/<workflow>/SKILL.md` and run it to verification; for multi-stage builds, invoke `skills/brand-wayfinder/SKILL.md` once the user confirms the Route Plan.

@@ -1,0 +1,48 @@
+{
+  "name": "brand-os-skills",
+  "version": "1.0.0",
+  "description": "Open-source agent skill suite for building a company brand from scratch or fixing an existing one.",
+  "type": "module",
+  "bin": {
+    "brand-os-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "!skills/**/__pycache__/**",
+    "!skills/**/*.pyc",
+    "README.md",
+    "LICENSE",
+    "STANDARD.md",
+    "OWNERS.csv"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "branding",
+    "positioning",
+    "brand-voice",
+    "messaging",
+    "design-tokens"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shashank-sn/brand-os-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shashank-sn/brand-os-skills/issues"
+  },
+  "homepage": "https://github.com/shashank-sn/brand-os-skills#readme",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/shashank-sn"
+  },
+  "author": "Shashank SN",
+  "license": "MIT"
+}
