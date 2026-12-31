@@ -1,0 +1,12 @@
+{
+  "name": "brand-os-skills",
+  "owner": { "name": "Shashank SN", "email": "human@shashanksn.xyz" },
+  "metadata": { "description": "Brand OS Skills: 14 agent skills for building and governing a company brand." },
+  "plugins": [
+    {
+      "name": "brand-os-skills",
+      "source": ".",
+      "description": "14 agent skills for building and governing a company brand, with zero-dependency Python checks."
+    }
+  ]
+}
