@@ -52,6 +52,7 @@ PUBLIC_DENYLIST: list[tuple[str, str]] = [
     ("internal_name", r"\bkeel\b"),
     ("internal_name", r"\barrian\b"),
     ("internal_name", r"jay'?s standard"),
+    ("internal_name", r"\bsign[uü]ll\b"),
     ("internal_client", r"\bstitchflow\b|\bcedana\b|\bqapita\b|\boodle\b|\bshuttlebase\b|\bverr\b"),
     ("internal_client", r"\bsayaboutus\b|\bel mejor\b|\bhappy beginnings\b|\bguvi\b|\binfinite engineers\b"),
     ("hyv_acronym", r"\bhyv\b"),
