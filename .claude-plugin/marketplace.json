@@ -8,7 +8,18 @@
     {
       "name": "brand-os-skills",
       "source": "./",
-      "description": "Complete open-source Brand OS suite (4 Tier A primitives + 10 Tier B workflows) with zero-dependency Python checks."
+      "description": "Complete open-source Brand OS suite (4 Tier A primitives + 10 Tier B workflows) with zero-dependency Python checks.",
+      "category": "productivity",
+      "keywords": [
+        "brand",
+        "branding",
+        "positioning",
+        "messaging",
+        "brand-voice",
+        "visual-identity",
+        "gtm",
+        "agent-skills"
+      ]
     }
   ]
 }
