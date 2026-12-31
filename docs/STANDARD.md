@@ -11,7 +11,7 @@ Every skill in `shashank-sn/brand-os-skills` follows this open standard so the s
 
 ## 2. Six Hard Pass/Fail Gates
 
-1. **One Home, One Owner:** Listed in `OWNERS.csv` and stored under `skills/<name>/`.
+1. **One Home, One Owner:** Listed in `docs/OWNERS.csv` and stored under `skills/<name>/`.
 2. **Client-Neutral & Public-Safe:** Zero private client names, internal operator names, secrets, local machine paths, or proprietary third-party internals. Enforced automatically by `scripts/build_packages.py`.
 3. **Lean & Valid Frontmatter:** `name` matches directory name (`a-z0-9-`), `description` <= 1,024 chars without summarizing internal workflow steps, `SKILL.md` strictly **<= 350 lines**, heavy detail offloaded 1 hop deep into `references/`.
 4. **Zero-Dependency Clean-Laptop Scripts:** All helper scripts under `skills/brand-os/scripts/` use **Python 3.10+ standard library only** (`0` pass, `1` blocking violation).
